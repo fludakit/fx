@@ -4,9 +4,9 @@ This guide covers adding FluDa FX to a JavaFX application and loading FXML contr
 
 ## Requirements
 
-- JDK 21 or later.
+- JDK 25. JavaFX 25 does not run on an older JDK.
 - A CDI runtime for the `cdi` module, such as Weld SE.
-- JavaFX 23, which runs on JDK 21 and JDK 25. The modules manage that JavaFX version for you.
+- JavaFX 25. The modules manage that version for you.
 
 ## Adding dependencies
 

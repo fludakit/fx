@@ -11,7 +11,7 @@ This document describes how to set up the project, make changes, and submit them
 
 ## Prerequisites
 
-- JDK 21 or later (JDK 25 is required to publish a release to Maven Central).
+- JDK 25. JavaFX 25 does not run on an older JDK.
 - Maven 3.9+ (or use the included wrapper `./mvnw`).
 
 ## Building

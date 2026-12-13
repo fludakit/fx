@@ -58,7 +58,7 @@
                         <configuration>
                             <jdepsExtraArgs>
                                 <arg>--multi-release</arg>
-                                <arg>21</arg>
+                                <arg>25</arg>
                             </jdepsExtraArgs>
                             <module>
                                 <moduleInfo>

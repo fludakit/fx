@@ -8,6 +8,12 @@ updates:
     labels:
       - "dependencies"
       - "maven"
+    # JavaFX is locked to 25.0.5.1 so it stays on the JDK 25 line.
+    ignore:
+      - dependency-name: "org.openjfx:javafx-base"
+      - dependency-name: "org.openjfx:javafx-graphics"
+      - dependency-name: "org.openjfx:javafx-controls"
+      - dependency-name: "org.openjfx:javafx-fxml"
 
   - package-ecosystem: "github-actions"
     directory: "/"

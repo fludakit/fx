@@ -46,8 +46,9 @@
     </modules>
 
     <properties>
-        <!-- JavaFX 23 runs on JDK 21 and JDK 25. JavaFX 25 does not. -->
-        <javafx.version>23.0.2</javafx.version>
+        <!-- JavaFX 25 requires JDK 25. Dependabot ignores these artifacts. -->
+        <maven.compiler.release>25</maven.compiler.release>
+        <javafx.version>25.0.5.1</javafx.version>
         <javafx-weaver.version>2.0.1</javafx-weaver.version>
         <slf4j.version>2.0.17</slf4j.version>
     </properties>
@@ -124,4 +125,29 @@
             </snapshots>
         </repository>
     </repositories>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-java</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[25,26)</version>
+                                    <message>FluDa FX requires Java 25</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>
