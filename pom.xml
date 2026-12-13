@@ -46,7 +46,7 @@
     </modules>
 
     <properties>
-        <!-- JavaFX 25 requires JDK 25. Dependabot ignores these artifacts. -->
+        <!-- JavaFX 25 requires JDK 25. Dependabot ignores versions from 26 up. -->
         <maven.compiler.release>25</maven.compiler.release>
         <javafx.version>25.0.5.1</javafx.version>
         <javafx-weaver.version>2.0.1</javafx-weaver.version>
@@ -93,11 +93,6 @@
             </dependency>
             <dependency>
                 <groupId>org.slf4j</groupId>
-                <artifactId>slf4j-api</artifactId>
-                <version>${slf4j.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-nop</artifactId>
                 <version>${slf4j.version}</version>
             </dependency>
@@ -128,6 +123,17 @@
 
     <build>
         <plugins>
+            <plugin>
+                <groupId>org.moditect</groupId>
+                <artifactId>moditect-maven-plugin</artifactId>
+                <configuration>
+                    <!-- javafx-weaver-core brings slf4j-api, a multi-release JAR. jdeps stops unless this is set. -->
+                    <jdepsExtraArgs>
+                        <arg>--multi-release</arg>
+                        <arg>25</arg>
+                    </jdepsExtraArgs>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
