@@ -8,6 +8,16 @@ updates:
     labels:
       - "dependencies"
       - "maven"
+    # Stay on JavaFX 25. Updates inside 25.x are still proposed.
+    ignore:
+      - dependency-name: "org.openjfx:javafx-base"
+        versions: ["[26,)"]
+      - dependency-name: "org.openjfx:javafx-graphics"
+        versions: ["[26,)"]
+      - dependency-name: "org.openjfx:javafx-controls"
+        versions: ["[26,)"]
+      - dependency-name: "org.openjfx:javafx-fxml"
+        versions: ["[26,)"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

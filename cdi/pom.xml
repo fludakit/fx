@@ -58,10 +58,6 @@
                             <goal>add-module-info</goal>
                         </goals>
                         <configuration>
-                            <jdepsExtraArgs>
-                                <arg>--multi-release</arg>
-                                <arg>21</arg>
-                            </jdepsExtraArgs>
                             <module>
                                 <moduleInfo>
                                     <name>fluda.fx.cdi</name>

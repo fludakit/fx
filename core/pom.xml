@@ -26,10 +26,6 @@
             <groupId>net.rgielen</groupId>
             <artifactId>javafx-weaver-core</artifactId>
         </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-        </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -56,10 +52,6 @@
                             <goal>add-module-info</goal>
                         </goals>
                         <configuration>
-                            <jdepsExtraArgs>
-                                <arg>--multi-release</arg>
-                                <arg>21</arg>
-                            </jdepsExtraArgs>
                             <module>
                                 <moduleInfo>
                                     <name>fluda.fx.core</name>
