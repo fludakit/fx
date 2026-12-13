@@ -1,12 +1,12 @@
 # Contributing
 
-Thanks for your interest in contributing to **FluDa Feature**!
+Thanks for your interest in contributing to **FluDa FX**!
 
 This document describes how to set up the project, make changes, and submit them for review.
 
 ## Ways to contribute
 
-- **Report bugs** or **request features** by opening a [GitHub issue](https://github.com/fludakit/feature/issues).
+- **Report bugs** or **request features** by opening a [GitHub issue](https://github.com/fludakit/fx/issues).
 - **Fix bugs or add features** by opening a pull request (see below).
 
 ## Prerequisites
@@ -19,8 +19,8 @@ This document describes how to set up the project, make changes, and submit them
 Clone the repository and build everything:
 
 ```bash
-git clone https://github.com/fludakit/feature.git
-cd feature
+git clone https://github.com/fludakit/fx.git
+cd fx
 ./mvnw clean install
 ```
 
@@ -28,8 +28,8 @@ cd feature
 
 ```
 .
-├── core/                   # fluda-feature-core — core functionality
-└── ...                     # add more modules as needed
+├── core/                   # fluda-fx-core — FxWeaver factory, no CDI
+└── cdi/                    # fluda-fx-cdi — CDI producer for FxWeaver and @StageReady
 ```
 
 ## Code style
@@ -50,6 +50,8 @@ Run the unit tests:
 ./mvnw test
 ```
 
+The CDI tests use Weld JUnit and do not open a JavaFX window. They call `FxWeaver.getBean` so controller injection can be checked without starting the toolkit.
+
 ## Commits and pull requests
 
 - Follow [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`,
@@ -60,11 +62,10 @@ Run the unit tests:
 ## Related repositories
 
 - [fludakit/jdbc-client](https://github.com/fludakit/jdbc-client) — Fluent JDBC client for Jakarta EE / CDI.
-- [fludakit/sql-init](https://github.com/fludakit/sql-init) — SQL schema initialization for Jakarta EE / CDI.
-- [fludakit/tx](https://github.com/fludakit/tx) — Transaction support for Jakarta EE / CDI.
-- [fludakit/bom](https://github.com/fludakit/bom) — Bill of Materials for FluDa modules.
 - [fludakit/examples](https://github.com/fludakit/examples) — Runnable example applications.
+- [fludakit/bom](https://github.com/fludakit/bom) — Bill of Materials for FluDa modules.
 - [fludakit/fludakit.github.io](https://github.com/fludakit/fludakit.github.io) — Reference documentation site.
+- [rgielen/javafx-weaver](https://github.com/rgielen/javafx-weaver) — FxWeaver core and the Spring module this CDI integration corresponds to.
 
 ## License
 

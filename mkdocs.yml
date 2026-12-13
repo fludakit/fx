@@ -1,10 +1,8 @@
-site_name: "FluDa Feature"
-site_description: "TODO: Describe your feature module."
-# TODO: Update to your module's GitHub Pages URL, e.g. https://fludakit.github.io/my-module/
-site_url: https://fludakit.github.io/feature/
-# TODO: Update to your repository, e.g. https://github.com/fludakit/my-module
-repo_url: https://github.com/fludakit/feature
-repo_name: fludakit/feature
+site_name: "FluDa FX"
+site_description: "CDI integration for JavaFX views managed by FxWeaver."
+site_url: https://fludakit.github.io/fx/
+repo_url: https://github.com/fludakit/fx
+repo_name: fludakit/fx
 
 theme:
   name: material
