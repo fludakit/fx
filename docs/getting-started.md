@@ -1,38 +1,144 @@
 # Getting Started
 
-This guide covers adding FluDa Feature to your project.
+This guide covers adding FluDa FX to a JavaFX application and loading FXML controllers as CDI beans.
 
 ## Requirements
 
 - JDK 21 or later.
-- Maven 3.9+ (or use the included wrapper `./mvnw`).
+- A CDI runtime for the `cdi` module, such as Weld SE.
+- JavaFX 23, which runs on JDK 21 and JDK 25. The modules manage that JavaFX version for you.
 
 ## Adding dependencies
 
-Add the core module to your project:
+### CDI integration
+
+Use this dependency when controllers should be CDI beans:
 
 ```xml
 <dependency>
     <groupId>io.github.fludakit</groupId>
-    <artifactId>fluda-feature-core</artifactId>
+    <artifactId>fluda-fx-cdi</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 </dependency>
 ```
 
-TODO: Replace `fluda-feature-core` and the version with your module's actual artifact and version.
+`fluda-fx-cdi` brings in `fluda-fx-core` and `javafx-weaver-core`. You still add `javafx-controls` (and `javafx-fxml`, if you want it directly) at the JavaFX version your application runs.
+
+### Core only
+
+`fluda-fx-core` is for an application that already has a controller factory and does not use CDI:
+
+```xml
+<dependency>
+    <groupId>io.github.fludakit</groupId>
+    <artifactId>fluda-fx-core</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+```java
+FxWeaver fxWeaver = FxWeavers.create(type -> factory.call(type));
+```
+
+`FxWeavers.NO_OP_CLOSE` does not shut down a container. `FxWeaver.shutdown()` still calls `Platform.exit()` after that hook, so call it only when the JavaFX platform should stop.
 
 All modules are published with the same version. Replace the snapshot version shown above with the release version used by your application.
 
+## Booting CDI from JavaFX
+
+Start Weld in `init`, fire the primary stage with `@StageReady`, and shut Weld down in `stop`. `Application` is not a CDI bean, so the event is fired through the bean manager:
+
+```java
+public class FxExample extends Application {
+
+    private Weld weld;
+    private WeldContainer container;
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void init() {
+        weld = new Weld();
+        container = weld.initialize();
+    }
+
+    @Override
+    public void start(Stage stage) {
+        container.getBeanManager()
+                .getEvent()
+                .select(Stage.class, StageReady.Literal.INSTANCE)
+                .fire(stage);
+    }
+
+    @Override
+    public void stop() {
+        weld.shutdown();
+    }
+}
+```
+
+`fluda-fx-cdi` includes `META-INF/beans.xml`, so Weld discovers `CdiFxWeaver` and `CdiControllerFactory` when the jar is on the classpath. Add `META-INF/beans.xml` to your own archive as well if your application classes use annotated discovery.
+
+## Injecting FxWeaver
+
+```java
+@Inject
+FxWeaver fxWeaver;
+```
+
+The produced bean is a `CdiFxWeaver`. Injecting either type returns that same application-scoped bean. When FxWeaver loads a view, the controller factory calls `Instance.select(controllerClass).get()`.
+
+```java
+@Dependent
+@FxmlView
+public class HelloController {
+
+    private final GreetingService greeting;
+
+    @Inject
+    public HelloController(GreetingService greeting) {
+        this.greeting = greeting;
+    }
+}
+```
+
+`@Dependent` matches FXML: each `loadView` / `getBean` call can create a new controller, while application-scoped collaborators are shared.
+
+Observe the primary stage and install the scene:
+
+```java
+@ApplicationScoped
+public class PrimaryStageInitializer {
+
+    @Inject
+    FxWeaver fxWeaver;
+
+    public void onReady(@Observes @StageReady Stage stage) {
+        stage.setTitle("FluDa FX");
+        stage.setScene(new Scene(fxWeaver.loadView(HelloController.class), 420, 240));
+        stage.show();
+    }
+}
+```
+
+Place `HelloController.fxml` next to `HelloController`, or set the location on `@FxmlView`.
+
+## Shutdown
+
+`CdiFxWeaver` does not call `Platform.exit()` when the CDI container destroys it. `FxWeaver.shutdown()` does, and calling it from a disposer runs during `Application.stop()`, which is already leaving the toolkit. Close Weld from `Application.stop()` and let JavaFX exit on its own.
+
 ## Building
 
-Clone the repository and build everything:
-
 ```bash
-git clone https://github.com/fludakit/feature.git
-cd feature
+git clone https://github.com/fludakit/fx.git
+cd fx
 ./mvnw clean install
 ```
 
+The tests use Weld JUnit. They check controller injection with `FxWeaver.getBean` and do not open a window.
+
 ## Next steps
 
-Explore the source code in the `core/` submodule and add more submodules (e.g., `cdi`, `config`) as needed.
+The [fx example](https://github.com/fludakit/examples/tree/main/fx) is a small Weld SE application that shows this setup end to end.

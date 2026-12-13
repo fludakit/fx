@@ -1,28 +1,19 @@
-# FluDa Feature
+# FX
 
-Part of the [FluDa](https://fludakit.github.io/) toolkit — [module source](https://github.com/fludakit/feature).
+Part of the [FluDa](https://fludakit.github.io/) toolkit — [module source](https://github.com/fludakit/fx).
 
-TODO: Describe your feature module here. Explain what it does and who it is for.
+FluDa FX connects [FxWeaver](https://github.com/rgielen/javafx-weaver) to CDI. FxWeaver already has a Spring module that builds controllers with `ApplicationContext.getBean`. This project does the same job with `Instance.select(controllerType)`.
 
-## Modules
+The project is organized into two modules:
 
-| Module   | Artifact             | Description                                |
-|----------|----------------------|--------------------------------------------|
-| `core`   | `fluda-feature-core` | Core functionality for the feature module. |
+| Module | Artifact        | Description                                                                 |
+|--------|-----------------|-----------------------------------------------------------------------------|
+| `core` | `fluda-fx-core` | Builds an `FxWeaver` from a controller factory. It does not require CDI.   |
+| `cdi`  | `fluda-fx-cdi`  | Produces an application-scoped `CdiFxWeaver` and the `@StageReady` qualifier. |
 
-## Getting Started
+Follow this reading order:
 
-See [getting started](getting-started.md) to add the dependency and run your first example.
-
-## Building
-
-```bash
-./mvnw clean install
-```
-
-## Contributing
-
-Contributions are welcome — issues, pull requests, and feature suggestions are all encouraged. See [CONTRIBUTING.md](https://github.com/fludakit/feature/blob/main/CONTRIBUTING.md) for how to build the project and submit changes.
+- Start with [getting started](getting-started.md) to add the dependency, boot Weld from a JavaFX `Application`, and show the primary stage.
 
 ---
 

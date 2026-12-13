@@ -6,23 +6,39 @@
 
     <parent>
         <groupId>io.github.fludakit</groupId>
-        <artifactId>fluda-feature-parent</artifactId>
+        <artifactId>fluda-fx-parent</artifactId>
         <version>1.0.0-SNAPSHOT</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 
-    <!-- TODO: Replace 'feature' with your module name -->
-    <artifactId>fluda-feature-core</artifactId>
+    <artifactId>fluda-fx-core</artifactId>
     <packaging>jar</packaging>
 
-    <!-- TODO: Update name and description -->
-    <name>FluDa :: Feature :: Core</name>
-    <description>Core functionality for the feature module.</description>
+    <name>FluDa :: FX :: Core</name>
+    <description>Builds an FxWeaver from a controller factory, with no CDI container.</description>
 
     <dependencies>
         <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-fxml</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.rgielen</groupId>
+            <artifactId>javafx-weaver-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+        <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-nop</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -40,12 +56,15 @@
                             <goal>add-module-info</goal>
                         </goals>
                         <configuration>
+                            <jdepsExtraArgs>
+                                <arg>--multi-release</arg>
+                                <arg>21</arg>
+                            </jdepsExtraArgs>
                             <module>
                                 <moduleInfo>
-                                    <!-- TODO: Replace with your module name -->
-                                    <name>fluda.feature.core</name>
+                                    <name>fluda.fx.core</name>
                                     <exports>
-                                        io.github.fludakit.feature;
+                                        io.github.fludakit.fx;
                                     </exports>
                                 </moduleInfo>
                             </module>

@@ -7,18 +7,17 @@
     <parent>
         <groupId>io.github.fludakit</groupId>
         <artifactId>fludakit-parent</artifactId>
-        <version>1.0.0-SNAPSHOT</version>
-        <relativePath>../parent/pom.xml</relativePath>
+        <version>2026.11.0</version>
+        <relativePath/>
     </parent>
 
-    <!-- TODO: Replace 'feature' with your module name -->
-    <artifactId>fluda-feature-parent</artifactId>
+    <artifactId>fluda-fx-parent</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
-    <!-- TODO: Update name, description, and URL -->
-    <name>FluDa :: Feature</name>
-    <description>TODO: Describe your feature module.</description>
-    <url>https://github.com/fludakit/feature</url>
+    <name>FluDa :: FX</name>
+    <description>CDI integration for JavaFX views managed by FxWeaver.</description>
+    <url>https://github.com/fludakit/fx</url>
 
     <licenses>
         <license>
@@ -34,46 +33,81 @@
         </developer>
     </developers>
 
-    <!-- TODO: Update SCM URLs to your repository -->
     <scm>
-        <connection>scm:git:git://github.com/fludakit/feature.git</connection>
-        <developerConnection>scm:git:ssh://github.com/fludakit/feature.git</developerConnection>
-        <url>https://github.com/fludakit/feature</url>
+        <connection>scm:git:git://github.com/fludakit/fx.git</connection>
+        <developerConnection>scm:git:ssh://github.com/fludakit/fx.git</developerConnection>
+        <url>https://github.com/fludakit/fx</url>
         <tag>HEAD</tag>
     </scm>
 
     <modules>
         <module>core</module>
+        <module>cdi</module>
     </modules>
 
     <properties>
-        <!-- Module-specific properties can be added here -->
+        <!-- JavaFX 23 runs on JDK 21 and JDK 25. JavaFX 25 does not. -->
+        <javafx.version>23.0.2</javafx.version>
+        <javafx-weaver.version>2.0.1</javafx-weaver.version>
+        <slf4j.version>2.0.17</slf4j.version>
     </properties>
 
     <dependencyManagement>
         <dependencies>
-            <!-- Module-specific dependencies can be added here -->
+            <dependency>
+                <groupId>io.github.fludakit</groupId>
+                <artifactId>fluda-fx-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.fludakit</groupId>
+                <artifactId>fluda-fx-cdi</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-base</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-graphics</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-controls</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.openjfx</groupId>
+                <artifactId>javafx-fxml</artifactId>
+                <version>${javafx.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>net.rgielen</groupId>
+                <artifactId>javafx-weaver-core</artifactId>
+                <version>${javafx-weaver.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-nop</artifactId>
+                <version>${slf4j.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
-    <build>
-        <pluginManagement>
-            <plugins>
-                <!-- Module-specific plugin configurations can be added here -->
-            </plugins>
-        </pluginManagement>
-    </build>
-
-    <profiles>
-        <!-- Module-specific profiles can be added here -->
-    </profiles>
-
-    <!-- TODO: Update distributionManagement URL to your repository -->
     <distributionManagement>
         <repository>
             <id>github</id>
             <name>GitHub Packages</name>
-            <url>https://maven.pkg.github.com/fludakit/feature</url>
+            <url>https://maven.pkg.github.com/fludakit/fx</url>
         </repository>
     </distributionManagement>
 
