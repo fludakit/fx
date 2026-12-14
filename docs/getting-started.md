@@ -91,7 +91,6 @@ FxWeaver fxWeaver;
 The produced bean is a `CdiFxWeaver`. Injecting either type returns that same application-scoped bean. When FxWeaver loads a view, the controller factory calls `Instance.select(controllerClass).get()`.
 
 ```java
-@Dependent
 @FxmlView
 public class HelloController {
 
@@ -104,7 +103,13 @@ public class HelloController {
 }
 ```
 
-`@Dependent` matches FXML: each `loadView` / `getBean` call can create a new controller, while application-scoped collaborators are shared.
+`@FxmlView` does two jobs. It names the FXML file attached to the controller, and the CDI module registers that class as a bean. The scope is `@Dependent` unless the class already declares one, so each `loadView` / `getBean` call can create a new controller while application-scoped collaborators stay shared. `@ApplicationScoped @FxmlView` keeps the application scope. An explicit `@Dependent` is left as that one scope.
+
+The FXML location is read from the annotation when the view is loaded:
+
+- `@FxmlView` or `@FxmlView("")` loads `HelloController.fxml` from the controller's package.
+- `@FxmlView("view.fxml")` loads `view.fxml` from the controller's package.
+- `@FxmlView("/somedir/view.fxml")` loads that absolute classpath path.
 
 Observe the primary stage and install the scene:
 
@@ -123,7 +128,7 @@ public class PrimaryStageInitializer {
 }
 ```
 
-Place `HelloController.fxml` next to `HelloController`, or set the location on `@FxmlView`.
+Place `HelloController.fxml` next to `HelloController` when the annotation has no value.
 
 ## Shutdown
 

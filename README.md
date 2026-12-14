@@ -23,16 +23,17 @@ FxWeaver fxWeaver;
 Parent root = fxWeaver.loadView(MainController.class);
 ```
 
-Mark the controller as a CDI bean. `@Dependent` is the scope that matches how often FXML asks for a new controller:
+Mark the controller with `@FxmlView`. That annotation names the FXML file attached to the controller, and the CDI module registers the class as a `@Dependent` bean. An explicit scope on the controller is kept.
 
 ```java
-@Dependent
 @FxmlView
 public class MainController {
     @Inject
     GreetingService greeting;
 }
 ```
+
+`@FxmlView` with no value loads `MainController.fxml` from the same package. `@FxmlView("view.fxml")` loads that file from the controller's package, and `@FxmlView("/somedir/view.fxml")` loads that classpath path.
 
 See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for booting Weld from `Application` and observing `@StageReady`.
 

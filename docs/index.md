@@ -9,7 +9,7 @@ The project is organized into two modules:
 | Module | Artifact        | Description                                                                 |
 |--------|-----------------|-----------------------------------------------------------------------------|
 | `core` | `fluda-fx-core` | Builds an `FxWeaver` from a controller factory. It does not require CDI.   |
-| `cdi`  | `fluda-fx-cdi`  | Produces an application-scoped `CdiFxWeaver` and the `@StageReady` qualifier. |
+| `cdi`  | `fluda-fx-cdi`  | Produces an application-scoped `CdiFxWeaver`, registers `@FxmlView` controllers, and supplies the `@StageReady` qualifier. |
 
 Follow this reading order:
 
