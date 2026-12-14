@@ -91,6 +91,7 @@ FxWeaver fxWeaver;
 The produced bean is a `CdiFxWeaver`. Injecting either type returns that same application-scoped bean. When FxWeaver loads a view, the controller factory calls `Instance.select(controllerClass).get()`.
 
 ```java
+@Dependent
 @FxmlView
 public class HelloController {
 
@@ -103,9 +104,11 @@ public class HelloController {
 }
 ```
 
-`@FxmlView` does two jobs. It names the FXML file attached to the controller, and the CDI module registers that class as a bean. The scope is `@Dependent` unless the class already declares one, so each `loadView` / `getBean` call can create a new controller while application-scoped collaborators stay shared. `@ApplicationScoped @FxmlView` keeps the application scope. An explicit `@Dependent` is left as that one scope.
+`@Dependent` makes the controller a CDI bean. Each `loadView` / `getBean` call can create a new
+controller, while application-scoped collaborators stay shared. A normal scope such as
+`@ApplicationScoped` keeps one controller instance.
 
-The FXML location is read from the annotation when the view is loaded:
+`@FxmlView` names the FXML file. The location is read when the view is loaded:
 
 - `@FxmlView` or `@FxmlView("")` loads `HelloController.fxml` from the controller's package.
 - `@FxmlView("view.fxml")` loads `view.fxml` from the controller's package.
