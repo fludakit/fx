@@ -43,6 +43,7 @@
     <modules>
         <module>core</module>
         <module>cdi</module>
+        <module>validation</module>
     </modules>
 
     <properties>
@@ -51,6 +52,8 @@
         <javafx.version>25.0.5.1</javafx.version>
         <javafx-weaver.version>2.0.1</javafx-weaver.version>
         <slf4j.version>2.0.20</slf4j.version>
+        <hibernate-validator.version>9.2.0.Final</hibernate-validator.version>
+        <expressly.version>6.0.0</expressly.version>
     </properties>
 
     <dependencyManagement>
@@ -64,6 +67,27 @@
                 <groupId>io.github.fludakit</groupId>
                 <artifactId>fluda-fx-cdi</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.github.fludakit</groupId>
+                <artifactId>fluda-fx-validation</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator</artifactId>
+                <version>${hibernate-validator.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.hibernate.validator</groupId>
+                <artifactId>hibernate-validator-cdi</artifactId>
+                <version>${hibernate-validator.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.glassfish.expressly</groupId>
+                <artifactId>expressly</artifactId>
+                <version>${expressly.version}</version>
             </dependency>
 
             <dependency>

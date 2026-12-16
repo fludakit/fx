@@ -1,0 +1,11 @@
+.text-field:invalid,
+.text-input:invalid,
+.combo-box:invalid,
+.date-picker:invalid,
+.choice-box:invalid,
+.check-box:invalid,
+.radio-button:invalid,
+.slider:invalid,
+.spinner:invalid {
+    -fx-border-color: #b00020;
+}

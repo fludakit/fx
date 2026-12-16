@@ -133,6 +133,50 @@ public class PrimaryStageInitializer {
 
 Place `HelloController.fxml` next to `HelloController` when the annotation has no value.
 
+## Validating a form
+
+`fluda-fx-validation` paints Jakarta Validation violations on FXML controls. Constraints stay on the model. Hibernate Validator already unwraps JavaFX properties. This module matches each violation to a control and shows it there.
+
+```xml
+<dependency>
+    <groupId>io.github.fludakit</groupId>
+    <artifactId>fluda-fx-validation</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+The artifact brings Hibernate Validator, its CDI extension, and an expression language implementation. Inject `FxValidator` and call it from `initialize()`, after FXML has set the controls. `@PostConstruct` runs before that.
+
+```java
+import io.github.fludakit.fx.validation.FxValidator;
+import javafx.util.Subscription;
+
+@Inject
+FxValidator forms;
+
+private Subscription subscription;
+
+public void initialize() {
+    subscription = forms.watch(model, this);
+}
+
+public void onSave() {
+    if (forms.validate(model, this).isValid()) {
+        // save
+    }
+}
+```
+
+An `@FXML` field name matches a bean property of the same name. `@Validates("email")` maps a field such as `emailField` onto `email`. `@FormErrors` marks a `Label` that receives violations whose path is empty, which is where class-level constraints are reported. Any other violation with no matching node is returned from `ValidationResult.unmapped()` and is not painted.
+
+Plain properties are copied from the control through the bean property's public setter. JavaFX properties are left alone, so bind them before `watch` or `validate`. `watch` validates immediately, then again when a supported control changes, and the returned `Subscription` stops those updates. Both methods run on the JavaFX application thread.
+
+Text inputs, combo boxes, date pickers, choice boxes, check boxes, radio buttons, sliders, and spinners are copied and observed. Any other matched node is decorated when `validate` runs, and `watch` does not listen to it.
+
+An invalid node gets the `invalid` pseudo-class and a tooltip with the messages. A tooltip that was already on the node is restored when the value becomes valid. The module adds `fluda-validation.css` to the scene, which sets a border on `.text-field:invalid`, `.text-input:invalid`, and the same pseudo-class for the other supported controls. Override those selectors in the application stylesheet to change the look.
+
+On the module path, open the controller package to `fluda.fx.validation` so the validator can read the `@FXML` fields.
+
 ## Shutdown
 
 `CdiFxWeaver` does not call `Platform.exit()` when the CDI container destroys it. `FxWeaver.shutdown()` does, and calling it from a disposer runs during `Application.stop()`, which is already leaving the toolkit. Close Weld from `Application.stop()` and let JavaFX exit on its own.

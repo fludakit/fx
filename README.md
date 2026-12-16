@@ -8,6 +8,7 @@ CDI integration for JavaFX views managed by [FxWeaver](https://github.com/rgiele
 
 - `fluda-fx-core`: builds an `FxWeaver` from a controller factory, with no CDI container.
 - `fluda-fx-cdi`: an application-scoped `CdiFxWeaver` bean and the `@StageReady` qualifier for the primary stage.
+- `fluda-fx-validation`: validates a model with Hibernate Validator and decorates the matching FXML nodes.
 
 ## Usage
 
