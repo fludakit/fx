@@ -10,7 +10,7 @@ The project is organized into three modules:
 |--------------|-----------------------|--------------------------------------------------------------------------------|
 | `core`       | `fluda-fx-core`       | Builds an `FxWeaver` from a controller factory. It does not require CDI.      |
 | `cdi`        | `fluda-fx-cdi`        | Produces an application-scoped `CdiFxWeaver` and the `@StageReady` qualifier. |
-| `validation` | `fluda-fx-validation` | Validates a model and decorates the matching FXML nodes.                      |
+| `validation` | `fluda-fx-validation` | Binds a model to form controls and shows errors when a control loses focus. |
 
 Follow this reading order:
 

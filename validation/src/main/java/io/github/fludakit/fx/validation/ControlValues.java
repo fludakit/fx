@@ -10,14 +10,19 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.Spinner;
 import javafx.scene.control.TextInputControl;
 
+import java.time.LocalDate;
 import java.util.Optional;
 
 /**
- * Reads and observes the controls {@link FxValidator} knows how to copy from.
+ * Reads, writes, and observes the controls a form can bind.
  */
 final class ControlValues {
 
     private ControlValues() {
+    }
+
+    static boolean supported(Node node) {
+        return read(node).supported();
     }
 
     static Read read(Node node) {
@@ -25,7 +30,14 @@ final class ControlValues {
             return Read.supported(text.getText());
         }
         if (node instanceof ComboBoxBase<?> combo) {
-            return Read.supported(combo.getValue());
+            Object value = combo.getValue();
+            if (combo instanceof javafx.scene.control.ComboBox<?> box && box.isEditable() && value == null) {
+                String typed = box.getEditor().getText();
+                if (typed != null && !typed.isEmpty()) {
+                    return Read.supported(typed);
+                }
+            }
+            return Read.supported(value);
         }
         if (node instanceof ChoiceBox<?> choice) {
             return Read.supported(choice.getValue());
@@ -43,6 +55,40 @@ final class ControlValues {
             return Read.supported(spinner.getValue());
         }
         return Read.unsupported();
+    }
+
+    static void write(Node node, Object value) {
+        if (node instanceof TextInputControl text) {
+            text.setText(value == null ? "" : String.valueOf(value));
+            return;
+        }
+        if (node instanceof javafx.scene.control.DatePicker picker) {
+            picker.setValue(value instanceof LocalDate date ? date : null);
+            return;
+        }
+        if (node instanceof ComboBoxBase<?> combo) {
+            ((ComboBoxBase) combo).setValue(value);
+            return;
+        }
+        if (node instanceof ChoiceBox<?> choice) {
+            ((ChoiceBox) choice).setValue(value);
+            return;
+        }
+        if (node instanceof CheckBox check) {
+            check.setSelected(Boolean.TRUE.equals(value));
+            return;
+        }
+        if (node instanceof RadioButton radio) {
+            radio.setSelected(Boolean.TRUE.equals(value));
+            return;
+        }
+        if (node instanceof Slider slider && value instanceof Number number) {
+            slider.setValue(number.doubleValue());
+            return;
+        }
+        if (node instanceof Spinner<?> spinner && spinner.getValueFactory() != null) {
+            ((Spinner) spinner).getValueFactory().setValue(value);
+        }
     }
 
     static Optional<ObservableValue<?>> observable(Node node) {

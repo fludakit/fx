@@ -30,7 +30,7 @@ cd fx
 .
 ├── core/                   # fluda-fx-core — FxWeaver factory, no CDI
 ├── cdi/                    # fluda-fx-cdi — CDI producer for FxWeaver and @StageReady
-└── validation/             # fluda-fx-validation — form validation and FXML error decoration
+└── validation/             # fluda-fx-validation — model binding and form validation
 ```
 
 ## Code style

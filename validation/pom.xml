@@ -15,7 +15,7 @@
     <packaging>jar</packaging>
 
     <name>FluDa :: FX :: Validation</name>
-    <description>CDI bean that validates a model and decorates the matching FXML nodes.</description>
+    <description>CDI bean that binds a model to form controls and validates it.</description>
 
     <dependencies>
         <dependency>
