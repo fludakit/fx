@@ -4,12 +4,13 @@ Part of the [FluDa](https://fludakit.github.io/) toolkit — [module source](htt
 
 FluDa FX connects [FxWeaver](https://github.com/rgielen/javafx-weaver) to CDI. FxWeaver already has a Spring module that builds controllers with `ApplicationContext.getBean`. This project does the same job with `Instance.select(controllerType)`.
 
-The project is organized into two modules:
+The project is organized into three modules:
 
-| Module | Artifact        | Description                                                                 |
-|--------|-----------------|-----------------------------------------------------------------------------|
-| `core` | `fluda-fx-core` | Builds an `FxWeaver` from a controller factory. It does not require CDI.   |
-| `cdi`  | `fluda-fx-cdi`  | Produces an application-scoped `CdiFxWeaver` and the `@StageReady` qualifier. |
+| Module       | Artifact              | Description                                                                    |
+|--------------|-----------------------|--------------------------------------------------------------------------------|
+| `core`       | `fluda-fx-core`       | Builds an `FxWeaver` from a controller factory. It does not require CDI.      |
+| `cdi`        | `fluda-fx-cdi`        | Produces an application-scoped `CdiFxWeaver` and the `@StageReady` qualifier. |
+| `validation` | `fluda-fx-validation` | Binds a model to form controls and shows errors when a control loses focus. |
 
 Follow this reading order:
 

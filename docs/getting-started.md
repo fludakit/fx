@@ -104,7 +104,15 @@ public class HelloController {
 }
 ```
 
-`@Dependent` matches FXML: each `loadView` / `getBean` call can create a new controller, while application-scoped collaborators are shared.
+`@Dependent` makes the controller a CDI bean. Each `loadView` / `getBean` call can create a new
+controller, while application-scoped collaborators stay shared. A normal scope such as
+`@ApplicationScoped` keeps one controller instance.
+
+`@FxmlView` names the FXML file. The location is read when the view is loaded:
+
+- `@FxmlView` or `@FxmlView("")` loads `HelloController.fxml` from the controller's package.
+- `@FxmlView("view.fxml")` loads `view.fxml` from the controller's package.
+- `@FxmlView("/somedir/view.fxml")` loads that absolute classpath path.
 
 Observe the primary stage and install the scene:
 
@@ -123,7 +131,58 @@ public class PrimaryStageInitializer {
 }
 ```
 
-Place `HelloController.fxml` next to `HelloController`, or set the location on `@FxmlView`.
+Place `HelloController.fxml` next to `HelloController` when the annotation has no value.
+
+## Validating a form
+
+`fluda-fx-validation` binds a model to UI nodes and validates it. Constraints stay on the model, the same way the Hibernate Validator JavaFX samples declare them. Hibernate Validator unwraps JavaFX properties. Give each control an `id` equal to the property name, or bind the control in code.
+
+```xml
+<dependency>
+    <groupId>io.github.fludakit</groupId>
+    <artifactId>fluda-fx-validation</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
+
+The artifact brings Hibernate Validator, its CDI extension, and an expression language implementation. Inject `FxValidator` and bind the loaded view. Binding reads node ids from the view root, so it does not depend on controller fields or on the controller scope.
+
+```java
+import io.github.fludakit.fx.validation.FxForm;
+import io.github.fludakit.fx.validation.FxValidator;
+
+@Inject
+FxValidator forms;
+
+private FxForm form;
+
+public void show(Parent root) {
+    form = forms.bind(model, root);
+}
+
+public void onSave() {
+    if (form.validate().isValid()) {
+        // save
+    }
+}
+```
+
+The same form can be assembled in code:
+
+```java
+FxForm form = forms.form(model);
+form.bind("name", nameField);
+form.bind("email", emailField);
+form.remote("email", email -> directory.taken(email) ? "email is taken" : null);
+```
+
+A nested path such as `address.city` can be bound the same way when the parent value is already present. Text fields are converted to numbers, booleans, dates, and enums. A value that cannot be converted stays out of the model and is shown as a field error. A null control value is not written into a primitive property.
+
+A bound control shows its indicator when it loses focus. `validate()` checks the whole model and every remote check, then shows every indicator. The remote check runs on the JavaFX thread and returns an error message, or `null` when the value is accepted. Both methods run on the JavaFX application thread.
+
+Text inputs, combo boxes, date pickers, choice boxes, check boxes, radio buttons, sliders, and spinners can be bound. An invalid node gets the `invalid` pseudo-class and a tooltip with the messages. A tooltip that was already on the node is restored when the value becomes valid. The module adds `fluda-validation.css` to the scene, which sets a border on `.text-field:invalid`, `.text-input:invalid`, and the same pseudo-class for the other supported controls. Override those selectors in the application stylesheet to change the look.
+
+Class-level violations stay in `ValidationResult.errors()` under the empty path. A violation with no bound node is returned from `ValidationResult.unmapped()`.
 
 ## Shutdown
 
@@ -137,7 +196,7 @@ cd fx
 ./mvnw clean install
 ```
 
-The tests use Weld JUnit. They check controller injection with `FxWeaver.getBean` and do not open a window.
+The CDI tests use Weld JUnit. They check controller injection with `FxWeaver.getBean` and do not open a window. The validation tests start the JavaFX toolkit and open a window for the focus checks.
 
 ## Next steps
 

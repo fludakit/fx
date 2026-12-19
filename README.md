@@ -8,6 +8,7 @@ CDI integration for JavaFX views managed by [FxWeaver](https://github.com/rgiele
 
 - `fluda-fx-core`: builds an `FxWeaver` from a controller factory, with no CDI container.
 - `fluda-fx-cdi`: an application-scoped `CdiFxWeaver` bean and the `@StageReady` qualifier for the primary stage.
+- `fluda-fx-validation`: binds a model to form controls and shows validation errors when a control loses focus.
 
 ## Usage
 
@@ -23,7 +24,7 @@ FxWeaver fxWeaver;
 Parent root = fxWeaver.loadView(MainController.class);
 ```
 
-Mark the controller as a CDI bean. `@Dependent` is the scope that matches how often FXML asks for a new controller:
+Mark the controller as a CDI bean. `@FxmlView` names the FXML file attached to that controller.
 
 ```java
 @Dependent
@@ -33,6 +34,13 @@ public class MainController {
     GreetingService greeting;
 }
 ```
+
+`@Dependent` matches FXML: each `loadView` call can create a new controller. A normal scope such as
+`@ApplicationScoped` keeps one shared controller.
+
+`@FxmlView` with no value loads `MainController.fxml` from the same package.
+`@FxmlView("view.fxml")` loads that file from the controller's package.
+`@FxmlView("/somedir/view.fxml")` loads that classpath path.
 
 See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for booting Weld from `Application` and observing `@StageReady`.
 
