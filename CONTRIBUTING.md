@@ -29,8 +29,7 @@ cd fx
 ```
 .
 ├── core/                   # fluda-fx-core — FxWeaver factory, no CDI
-├── cdi/                    # fluda-fx-cdi — CDI producer for FxWeaver and @StageReady
-└── validation/             # fluda-fx-validation — model binding and form validation
+└── cdi/                    # fluda-fx-cdi — CDI producer for FxWeaver and @StageReady
 ```
 
 ## Code style
@@ -52,8 +51,6 @@ Run the unit tests:
 ```
 
 The CDI tests use Weld JUnit and do not open a JavaFX window. They call `FxWeaver.getBean` so controller injection can be checked without starting the toolkit.
-
-The validation tests start the JavaFX toolkit. On a machine without a display, run them under Xvfb. The GitHub Actions build does that.
 
 ## Commits and pull requests
 
