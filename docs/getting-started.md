@@ -118,9 +118,18 @@ public class PrimaryStageInitializer {
 
 ### FXML views
 
-`@FxmlView` on the controller tells `loadView` which FXML file to load. Put the annotation on the controller class. With no value, FxWeaver loads the simple class name plus `.fxml` from the controller's package. The example keeps `HelloController.fxml` next to `HelloController`, at `src/main/resources/com/example/HelloController.fxml`. The FXML names that class with `fx:controller`.
+`@FxmlView` on the controller tells `loadView` which FXML file to load. Put the annotation on the controller class. `loadView(Class)` builds the resource name from that annotation, then loads the name with `Class.getResource` on the controller class.
 
-Set a value when the file uses another name. A relative value is resolved from the controller package. A value that starts with `/` is resolved from the classpath root.
+When `@FxmlView` has no value, or an empty value, the name is the simple class name plus `.fxml`. `loadView` uses that same name when the class has no `@FxmlView`. A relative value is resolved from the controller package. A value that starts with `/` is resolved from the classpath root.
+
+| Annotation | Resource loaded for `com.example.HelloController` |
+|---|---|
+| `@FxmlView` | `/com/example/HelloController.fxml` |
+| `@FxmlView("hello.fxml")` | `/com/example/hello.fxml` |
+| `@FxmlView("views/hello.fxml")` | `/com/example/views/hello.fxml` |
+| `@FxmlView("/views/hello.fxml")` | `/views/hello.fxml` |
+
+The example keeps `HelloController.fxml` next to `HelloController`, at `src/main/resources/com/example/HelloController.fxml`. The FXML names that class with `fx:controller`.
 
 ```java
 @Dependent
@@ -129,9 +138,11 @@ public class HelloController {
 }
 ```
 
+That declaration loads `/com/example/views/hello.fxml`.
+
 `loadView(HelloController.class)` returns the root node. `FXMLLoader` asks the weaver for the controller. With `fluda-fx-cdi`, CDI creates that bean, so constructor injection runs, then FXML fills `@FXML` fields and calls `initialize()`.
 
-See [FXML views](fxml-view.md) for the location rules, the CDI controller factory, and the `loadView` call.
+See [FXML views](fxml-view.md) for the CDI controller factory and the `loadView` call.
 
 ## Shutdown
 
