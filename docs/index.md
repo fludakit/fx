@@ -13,7 +13,7 @@ The project is organized into two modules:
 
 Follow this reading order:
 
-- Start with [getting started](getting-started.md) to add the dependency, declare `CdiApplication` as the main class, and name the view from a `@StageReady` observer.
+- Start with [getting started](getting-started.md) to add the dependency, declare `CdiApplication` as the main class, and name the view from a `@StageReady` observer. The same guide shows the lifecycle a custom `Application` performs when the application supplies that class.
 
 ---
 

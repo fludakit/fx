@@ -122,6 +122,68 @@ Place `HelloController.fxml` next to `HelloController`, or set the location on `
 
 `CdiFxWeaver` does not call `Platform.exit()` when the CDI container destroys it. `FxWeaver.shutdown()` does, and calling it from a disposer runs during `Application.stop()`, which is already leaving the toolkit. `CdiApplication.stop()` closes the CDI container and lets JavaFX exit on its own.
 
+## Custom Application
+
+Use a custom `javafx.application.Application` when the application supplies its own JavaFX entry class. `CdiApplication` remains the recommended Maven main class. The custom class starts and shuts down Weld with Weld's own container API, the same `Weld` and `WeldContainer` bootstrap the examples used before `CdiApplication`. Keep `META-INF/beans.xml`. Name the view in a `@StageReady` observer with `fxWeaver.loadView(...)`.
+
+1. From `main`, call `Application.launch` with the custom class. JavaFX constructs that class and calls `init`, `start`, and `stop`.
+2. In `init`, create `new Weld()`, call `weld.initialize()`, and keep the `Weld` and the `WeldContainer`.
+3. In `start`, fire the primary `Stage` as a CDI event qualified with `StageReady`. Fire it through `BeanManager`, using `StageReady.Literal.INSTANCE`. The `Application` sits outside the container, and the Weld container must already be running.
+4. After the observers return, call `stage.show()` when `stage.getScene()` is not null. An observer may still call `stage.show()` itself.
+5. In `stop`, call `weld.shutdown()`, and let JavaFX exit on its own. `FxWeaver.shutdown()` calls `Platform.exit()`, and `Application.stop()` is already leaving the toolkit.
+
+Point the Maven main class at the custom class:
+
+```xml
+<plugin>
+    <groupId>org.openjfx</groupId>
+    <artifactId>javafx-maven-plugin</artifactId>
+    <configuration>
+        <mainClass>com.example.HelloApplication</mainClass>
+    </configuration>
+</plugin>
+```
+
+```java
+public class HelloApplication extends Application {
+
+    private Weld weld;
+    private WeldContainer container;
+
+    public static void main(String[] args) {
+        launch(HelloApplication.class, args);
+    }
+
+    @Override
+    public void init() {
+        weld = new Weld();
+        container = weld.initialize();
+    }
+
+    @Override
+    public void start(Stage stage) {
+        container.getBeanManager()
+                .getEvent()
+                .select(Stage.class, StageReady.Literal.INSTANCE)
+                .fire(stage);
+        if (stage.getScene() != null) {
+            stage.show();
+        }
+    }
+
+    @Override
+    public void stop() {
+        if (weld != null) {
+            weld.shutdown();
+        }
+        weld = null;
+        container = null;
+    }
+}
+```
+
+The `@StageReady` observer stays the same as the `CdiApplication` setup. If no observer sets a scene, the stage stays hidden.
+
 ## Building
 
 ```bash
