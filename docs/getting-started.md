@@ -124,13 +124,13 @@ Place `HelloController.fxml` next to `HelloController`, or set the location on `
 
 ## Custom Application
 
-Use a custom `javafx.application.Application` when the application supplies its own JavaFX entry class. Keep Weld SE and `META-INF/beans.xml`. Name the view in a `@StageReady` observer with `fxWeaver.loadView(...)`. The custom class then performs the same lifecycle as `CdiApplication`. The helpers on `CdiApplication` are package-private, so a class in another package repeats these steps.
+Use a custom `javafx.application.Application` when the application supplies its own JavaFX entry class. `CdiApplication` remains the recommended Maven main class. The custom class starts and shuts down Weld with Weld's own container API, the same `Weld` and `WeldContainer` bootstrap the examples used before `CdiApplication`. Keep `META-INF/beans.xml`. Name the view in a `@StageReady` observer with `fxWeaver.loadView(...)`.
 
 1. From `main`, call `Application.launch` with the custom class. JavaFX constructs that class and calls `init`, `start`, and `stop`.
-2. In `init`, start the CDI SE container with `SeContainerInitializer.newInstance().initialize()` and keep the `SeContainer`.
-3. In `start`, fire the primary `Stage` as a CDI event qualified with `StageReady`. Fire it through `BeanManager`, using `StageReady.Literal.INSTANCE`. The `Application` sits outside the container, and the container must already be running.
+2. In `init`, create `new Weld()`, call `weld.initialize()`, and keep the `Weld` and the `WeldContainer`.
+3. In `start`, fire the primary `Stage` as a CDI event qualified with `StageReady`. Fire it through `BeanManager`, using `StageReady.Literal.INSTANCE`. The `Application` sits outside the container, and the Weld container must already be running.
 4. After the observers return, call `stage.show()` when `stage.getScene()` is not null. An observer may still call `stage.show()` itself.
-5. In `stop`, close the container when it is still running, and let JavaFX exit on its own. `FxWeaver.shutdown()` calls `Platform.exit()`, and `Application.stop()` is already leaving the toolkit.
+5. In `stop`, call `weld.shutdown()`, and let JavaFX exit on its own. `FxWeaver.shutdown()` calls `Platform.exit()`, and `Application.stop()` is already leaving the toolkit.
 
 Point the Maven main class at the custom class:
 
@@ -147,7 +147,8 @@ Point the Maven main class at the custom class:
 ```java
 public class HelloApplication extends Application {
 
-    private SeContainer container;
+    private Weld weld;
+    private WeldContainer container;
 
     public static void main(String[] args) {
         launch(HelloApplication.class, args);
@@ -155,7 +156,8 @@ public class HelloApplication extends Application {
 
     @Override
     public void init() {
-        container = SeContainerInitializer.newInstance().initialize();
+        weld = new Weld();
+        container = weld.initialize();
     }
 
     @Override
@@ -171,9 +173,10 @@ public class HelloApplication extends Application {
 
     @Override
     public void stop() {
-        if (container != null && container.isRunning()) {
-            container.close();
+        if (weld != null) {
+            weld.shutdown();
         }
+        weld = null;
         container = null;
     }
 }
