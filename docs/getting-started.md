@@ -116,7 +116,22 @@ public class PrimaryStageInitializer {
 
 `HelloController` is how this application names its view. `CdiApplication` shows the stage after observers run, once the scene is set. Calling `stage.show()` from the observer is still valid.
 
-Place `HelloController.fxml` next to `HelloController`, or set the location on `@FxmlView`.
+### FXML views
+
+`@FxmlView` on the controller tells `loadView` which FXML file to load. Put the annotation on the controller class. With no value, FxWeaver loads the simple class name plus `.fxml` from the controller's package. The example keeps `HelloController.fxml` next to `HelloController`, at `src/main/resources/com/example/HelloController.fxml`. The FXML names that class with `fx:controller`.
+
+Set a value when the file uses another name. A relative value is resolved from the controller package. A value that starts with `/` is resolved from the classpath root.
+
+```java
+@Dependent
+@FxmlView("views/hello.fxml")
+public class HelloController {
+}
+```
+
+`loadView(HelloController.class)` returns the root node. `FXMLLoader` asks the weaver for the controller. With `fluda-fx-cdi`, CDI creates that bean, so constructor injection runs, then FXML fills `@FXML` fields and calls `initialize()`.
+
+See [FXML views](fxml-view.md) for the location rules, the CDI controller factory, and the `loadView` call.
 
 ## Shutdown
 
@@ -196,4 +211,6 @@ The tests use Weld. `CdiApplicationTest` starts the JavaFX toolkit, fires a prim
 
 ## Next steps
 
-The [fx example](https://github.com/fludakit/examples/tree/main/fx) is a small Weld SE application. It names its view with `loadView(HelloController.class)` in the `@StageReady` observer. A ControlFX form names its view the same way, with `loadView(PersonController.class)`.
+The [fx example](https://github.com/fludakit/examples/tree/main/fx) is a small Weld SE application. It names its view with `loadView(HelloController.class)` in the `@StageReady` observer. A ControlFX form names its view the same way, with `loadView(PersonController.class)`. Both controllers are marked `@FxmlView`.
+
+Read [FXML views](fxml-view.md) for `@FxmlView`, how the FXML location is resolved, and loading a CDI controller.
