@@ -9,11 +9,11 @@ The project is organized into two modules:
 | Module | Artifact        | Description                                                                 |
 |--------|-----------------|-----------------------------------------------------------------------------|
 | `core` | `fluda-fx-core` | Builds an `FxWeaver` from a controller factory. It does not require CDI.   |
-| `cdi`  | `fluda-fx-cdi`  | Produces an application-scoped `CdiFxWeaver` and the `@StageReady` qualifier. |
+| `cdi`  | `fluda-fx-cdi`  | `CdiApplication` main class, an application-scoped `CdiFxWeaver`, and the `@StageReady` qualifier. |
 
 Follow this reading order:
 
-- Start with [getting started](getting-started.md) to add the dependency, boot Weld from a JavaFX `Application`, and show the primary stage.
+- Start with [getting started](getting-started.md) to add the dependency, declare `CdiApplication` as the main class, and name the view from a `@StageReady` observer.
 
 ---
 

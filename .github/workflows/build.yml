@@ -26,8 +26,11 @@ jobs:
           cache: maven
           server-id: "github-fludakit"
 
+      - name: Install Xvfb
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb
+
       - name: Build and Test
-        run: mvn -B -ntp install
+        run: xvfb-run -a mvn -B -ntp install
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
