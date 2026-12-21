@@ -15,7 +15,7 @@
     <packaging>jar</packaging>
 
     <name>FluDa :: FX :: CDI</name>
-    <description>CDI bean that supplies FxWeaver, and the @StageReady qualifier for the primary stage.</description>
+    <description>CDI application main class, FxWeaver bean, and the @StageReady qualifier for the primary stage.</description>
 
     <dependencies>
         <dependency>

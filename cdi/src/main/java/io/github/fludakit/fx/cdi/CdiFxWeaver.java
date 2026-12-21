@@ -10,8 +10,8 @@ import java.util.Objects;
  * {@link FxWeaver} whose controllers are created by {@link CdiControllerFactory}.
  *
  * <p>This is the CDI counterpart of {@code SpringFxWeaver}. The CDI container does not own
- * the JavaFX toolkit, so the close hook does not call {@code Platform.exit()}. Application
- * code shuts the container down from {@code Application.stop()}.</p>
+ * the JavaFX toolkit, so the close hook does not call {@code Platform.exit()}.
+ * {@link CdiApplication} shuts the container down from {@code Application.stop()}.</p>
  */
 public class CdiFxWeaver extends FxWeaver {
 

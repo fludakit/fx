@@ -7,11 +7,44 @@ CDI integration for JavaFX views managed by [FxWeaver](https://github.com/rgiele
 ## Modules
 
 - `fluda-fx-core`: builds an `FxWeaver` from a controller factory, with no CDI container.
-- `fluda-fx-cdi`: an application-scoped `CdiFxWeaver` bean and the `@StageReady` qualifier for the primary stage.
+- `fluda-fx-cdi`: `CdiApplication`, an application-scoped `CdiFxWeaver` bean, and the `@StageReady` qualifier for the primary stage.
 
 ## Usage
 
-Add the CDI module and inject `FxWeaver`. Controllers are created with `Instance.select(controllerType)`:
+Declare `CdiApplication` as the Maven main class. It starts JavaFX, starts the CDI container, fires the primary stage, shows the stage once a scene is installed, and shuts the container down:
+
+```xml
+<plugin>
+    <groupId>org.openjfx</groupId>
+    <artifactId>javafx-maven-plugin</artifactId>
+    <configuration>
+        <mainClass>io.github.fludakit.fx.cdi.CdiApplication</mainClass>
+    </configuration>
+</plugin>
+```
+
+Put a CDI SE implementation such as `org.jboss.weld.se:weld-se-core` on the runtime classpath, and add `META-INF/beans.xml` to the application archive.
+
+The application names its view in a `@StageReady` observer. `CdiApplication` does not take a controller class or a view property. Call `loadView` with the controller:
+
+```java
+@ApplicationScoped
+public class PrimaryStageInitializer {
+
+    @Inject
+    FxWeaver fxWeaver;
+
+    public void onReady(@Observes @StageReady Stage stage) {
+        stage.setTitle("FluDa FX");
+        Parent root = fxWeaver.loadView(HelloController.class);
+        stage.setScene(new Scene(root, 420, 240));
+    }
+}
+```
+
+`HelloController` is the FXML controller. `CdiApplication` shows the stage after that observer returns and the scene is set. An observer may still call `stage.show()` itself.
+
+Inject `FxWeaver`. Controllers are created with `Instance.select(controllerType)`:
 
 ```java
 import net.rgielen.fxweaver.core.FxWeaver;
@@ -34,7 +67,7 @@ public class MainController {
 }
 ```
 
-See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for booting Weld from `Application` and observing `@StageReady`.
+See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for the main class, the `@StageReady` observer, and controller injection.
 
 ## Building
 
