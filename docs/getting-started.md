@@ -116,7 +116,33 @@ public class PrimaryStageInitializer {
 
 `HelloController` is how this application names its view. `CdiApplication` shows the stage after observers run, once the scene is set. Calling `stage.show()` from the observer is still valid.
 
-Place `HelloController.fxml` next to `HelloController`, or set the location on `@FxmlView`.
+### FXML views
+
+`@FxmlView` on the controller tells `loadView` which FXML file to load. Put the annotation on the controller class. `loadView(Class)` builds the resource name from that annotation, then loads the name with `Class.getResource` on the controller class.
+
+When `@FxmlView` has no value, or an empty value, the name is the simple class name plus `.fxml`. `loadView` uses that same name when the class has no `@FxmlView`. A relative value is resolved from the controller package. A value that starts with `/` is resolved from the classpath root.
+
+| Annotation | Resource loaded for `com.example.HelloController` |
+|---|---|
+| `@FxmlView` | `/com/example/HelloController.fxml` |
+| `@FxmlView("hello.fxml")` | `/com/example/hello.fxml` |
+| `@FxmlView("views/hello.fxml")` | `/com/example/views/hello.fxml` |
+| `@FxmlView("/views/hello.fxml")` | `/views/hello.fxml` |
+
+The example keeps `HelloController.fxml` next to `HelloController`, at `src/main/resources/com/example/HelloController.fxml`. The FXML names that class with `fx:controller`.
+
+```java
+@Dependent
+@FxmlView("views/hello.fxml")
+public class HelloController {
+}
+```
+
+That declaration loads `/com/example/views/hello.fxml`.
+
+`loadView(HelloController.class)` returns the root node. `FXMLLoader` asks the weaver for the controller. With `fluda-fx-cdi`, CDI creates that bean, so constructor injection runs, then FXML fills `@FXML` fields and calls `initialize()`.
+
+See [FXML views](fxml-view.md) for the CDI controller factory and the `loadView` call.
 
 ## Shutdown
 
@@ -196,4 +222,6 @@ The tests use Weld. `CdiApplicationTest` starts the JavaFX toolkit, fires a prim
 
 ## Next steps
 
-The [fx example](https://github.com/fludakit/examples/tree/main/fx) is a small Weld SE application. It names its view with `loadView(HelloController.class)` in the `@StageReady` observer. A ControlFX form names its view the same way, with `loadView(PersonController.class)`.
+The [fx example](https://github.com/fludakit/examples/tree/main/fx) is a small Weld SE application. It names its view with `loadView(HelloController.class)` in the `@StageReady` observer. A ControlFX form names its view the same way, with `loadView(PersonController.class)`. Both controllers are marked `@FxmlView`.
+
+Read [FXML views](fxml-view.md) for `@FxmlView`, how the FXML location is resolved, and loading a CDI controller.

@@ -58,7 +58,7 @@ FxWeaver fxWeaver;
 Parent root = fxWeaver.loadView(MainController.class);
 ```
 
-Mark the controller as a CDI bean. `@Dependent` is the scope that matches how often FXML asks for a new controller:
+Mark the controller as a CDI bean. `@Dependent` is the scope that matches how often FXML asks for a new controller. `@FxmlView` names the FXML file. With no value, `loadView` loads `MainController.fxml` from the controller's package:
 
 ```java
 @Dependent
@@ -69,7 +69,7 @@ public class MainController {
 }
 ```
 
-See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for the main class, the `@StageReady` observer, controller injection, and a custom `Application`.
+See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for the main class, the `@StageReady` observer, controller injection, and a custom `Application`. [FXML views](https://fludakit.github.io/fx/fxml-view/) describes `@FxmlView` and how `loadView` finds the FXML file.
 
 ## Building
 
@@ -79,7 +79,7 @@ See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for t
 
 ## Documentation
 
-See the [reference documentation site](https://fludakit.github.io/fx/getting-started/) for the CDI setup and the stage-ready event.
+See the [reference documentation site](https://fludakit.github.io/fx/getting-started/) for the CDI setup and the stage-ready event. [FXML views](https://fludakit.github.io/fx/fxml-view/) covers `@FxmlView`.
 
 ## Contributing
 
