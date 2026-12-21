@@ -44,6 +44,8 @@ public class PrimaryStageInitializer {
 
 `HelloController` is the FXML controller. `CdiApplication` shows the stage after that observer returns and the scene is set. An observer may still call `stage.show()` itself.
 
+A custom `Application` can replace `CdiApplication`. Keep Weld SE and `META-INF/beans.xml`, and keep naming the view in the `@StageReady` observer. The custom class launches JavaFX from `main`, starts the CDI SE container in `init`, fires the primary stage with `StageReady` in `start`, shows the stage when a scene is set, and closes the container in `stop`. See [getting started](https://fludakit.github.io/fx/getting-started/) for that lifecycle.
+
 Inject `FxWeaver`. Controllers are created with `Instance.select(controllerType)`:
 
 ```java
@@ -67,7 +69,7 @@ public class MainController {
 }
 ```
 
-See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for the main class, the `@StageReady` observer, and controller injection.
+See the [FX documentation](https://fludakit.github.io/fx/getting-started/) for the main class, the `@StageReady` observer, controller injection, and a custom `Application`.
 
 ## Building
 
